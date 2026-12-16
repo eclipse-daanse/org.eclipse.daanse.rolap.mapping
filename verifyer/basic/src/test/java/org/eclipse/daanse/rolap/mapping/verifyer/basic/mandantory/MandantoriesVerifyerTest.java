@@ -104,6 +104,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Cal
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.CalculatedMemberProperty;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubeConnector;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
@@ -145,7 +146,6 @@ import org.eclipse.daanse.rolap.mapping.model.access.common.CommonFactory;
 import org.eclipse.daanse.rolap.mapping.model.catalog.CatalogFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.aggregation.AggregationFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SourceFactory;
-import org.eclipse.daanse.rolap.mapping.model.database.source.SourceFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.writeback.WritebackFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubeFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.action.ActionFactory;
@@ -154,8 +154,8 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.HierarchyFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.LevelFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.format.FormatFactory;
-import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
+
 @ExtendWith(BundleContextExtension.class)
 @ExtendWith(ServiceExtension.class)
 class MandantoriesVerifyerTest {
@@ -173,17 +173,17 @@ class MandantoriesVerifyerTest {
 
     @BeforeEach
     void setUp() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        keyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        keyColumn = RelationalFactory.eINSTANCE.createColumn();
         keyColumn.setName("KEY");
         keyColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        valueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        valueColumn = RelationalFactory.eINSTANCE.createColumn();
         valueColumn.setName("VALUE");
         valueColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        table = RelationalFactory.eINSTANCE.createTable();
         table.setName("Fact");
         table.getFeature().addAll(List.of(keyColumn, valueColumn));
         databaseSchema.getOwnedElement().add(table);
@@ -467,7 +467,7 @@ class MandantoriesVerifyerTest {
         JoinSource joinQuery = SourceFactory.eINSTANCE.createJoinSource();
 
         // Create TableQueries for join
-        Table hierarchyTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table hierarchyTable = RelationalFactory.eINSTANCE.createTable();
         hierarchyTable.setName("hierarchyTable");
 
         TableSource leftTableQuery = SourceFactory.eINSTANCE.createTableSource();

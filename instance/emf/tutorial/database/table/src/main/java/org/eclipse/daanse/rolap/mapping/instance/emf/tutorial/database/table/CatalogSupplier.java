@@ -23,9 +23,8 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.View;
 import org.osgi.service.component.annotations.Component;
@@ -38,6 +37,7 @@ import org.eclipse.daanse.rolap.mapping.model.catalog.CatalogFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @MappingInstance(kind = Kind.TUTORIAL, number = "1.03.01", source = Source.EMF, group = "Database")
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -66,34 +66,34 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        Schema databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        Schema databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column column = RelationalFactory.eINSTANCE.createColumn();
         column.setName("ColumnOne");
         column.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        table = RelationalFactory.eINSTANCE.createTable();
         table.setName("TableOne");
         table.getFeature().addAll(List.of(column));
         databaseSchema.getOwnedElement().add(table);
 
-        Column column2 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column column2 = RelationalFactory.eINSTANCE.createColumn();
         column2.setName("ColumnOne");
         column2.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        table2 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createView();
+        table2 = RelationalFactory.eINSTANCE.createView();
         table2.setName("ViewOne");
         table2.getFeature().addAll(List.of(column2));
         databaseSchema.getOwnedElement().add(table2);
 
-        Column column3 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column column3 = RelationalFactory.eINSTANCE.createColumn();
         column3.setName("ColumnOne");
         column3.setType(SQLSimpleTypes.Sql99.varcharType());
 
         // once a SystemTable named like the physical one; CWM has no system table kind, so it is a table of the schema
         // and needs its own name: two "TableOne" were created side by side (PostgreSQL, SQL Server, Oracle: a race,
         // Derby: "already exists")
-        table3 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        table3 = RelationalFactory.eINSTANCE.createTable();
         table3.setName("SystemTableOne");
         table3.getFeature().addAll(List.of(column3));
         databaseSchema.getOwnedElement().add(table3);

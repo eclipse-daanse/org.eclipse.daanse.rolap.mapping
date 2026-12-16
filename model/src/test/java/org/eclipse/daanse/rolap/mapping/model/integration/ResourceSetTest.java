@@ -22,7 +22,6 @@ import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Map;
 
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.RolapMappingPackage;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
@@ -46,14 +45,15 @@ import org.osgi.test.junit5.cm.ConfigurationExtension;
 import org.osgi.test.junit5.context.BundleContextExtension;
 import org.osgi.test.junit5.service.ServiceExtension;
 import org.slf4j.Logger;
-
+import org.slf4j.LoggerFactory;
 import org.eclipse.daanse.rolap.mapping.model.catalog.CatalogFactory;
+
 @ExtendWith(BundleContextExtension.class)
 @ExtendWith(ServiceExtension.class)
 @ExtendWith(ConfigurationExtension.class)
 @RequireEMF
 public class ResourceSetTest {
-    private static final Logger LOGGER = org.slf4j.LoggerFactory.getLogger(ResourceSetTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ResourceSetTest.class);
     private static String BASE_DIR = System.getProperty("basePath");
 
     private static String formatValue(Object v) {

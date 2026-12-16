@@ -23,11 +23,11 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ExpressionColumn;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
@@ -45,6 +45,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MeasureFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.12.01", source = Source.EMF, group = "Measure") // NOSONAR
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -100,34 +101,34 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column keyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column keyColumn = RelationalFactory.eINSTANCE.createColumn();
         keyColumn.setName("KEY");
         keyColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column valueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valueColumn = RelationalFactory.eINSTANCE.createColumn();
         valueColumn.setName("VALUE");
         valueColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column valueNumericColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valueNumericColumn = RelationalFactory.eINSTANCE.createColumn();
         valueNumericColumn.setName("VALUE_NUMERIC");
         valueNumericColumn.setType(SQLSimpleTypes.numericType(18, 4));
 
-        Table table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table table = RelationalFactory.eINSTANCE.createTable();
         table.setName(FACT);
         table.getFeature().addAll(List.of(keyColumn, valueColumn, valueNumericColumn));
         databaseSchema.getOwnedElement().add(table);
 
-        Column idColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column idColumn = RelationalFactory.eINSTANCE.createColumn();
         idColumn.setName("ID");
         idColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column value1Column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column value1Column = RelationalFactory.eINSTANCE.createColumn();
         value1Column.setName("VALUE");
         value1Column.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column flagColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column flagColumn = RelationalFactory.eINSTANCE.createColumn();
         flagColumn.setName("FLAG");
         flagColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
@@ -147,7 +148,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         measureExpression2.setName("measureExpression2");
         measureExpression2.getSqls().addAll(List.of(sql2));
 
-        Table table1 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table table1 = RelationalFactory.eINSTANCE.createTable();
         table1.setName(MEASURE_TABLE);
         table1.getFeature().addAll(List.of(idColumn, value1Column, flagColumn));
         databaseSchema.getOwnedElement().add(table1);

@@ -23,6 +23,7 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ExplicitHierarchy;
@@ -33,7 +34,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -54,6 +54,7 @@ import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.enumerations.NullableType;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.14.04", source = Source.EMF, group = "Level") // NOSONAR
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -170,67 +171,67 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column factMultipleDimKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factMultipleDimKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         factMultipleDimKeyColumn.setName("DIM_KEY");
         factMultipleDimKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column factMultipleValueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factMultipleValueColumn = RelationalFactory.eINSTANCE.createColumn();
         factMultipleValueColumn.setName("VALUE");
         factMultipleValueColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table factMultipleTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table factMultipleTable = RelationalFactory.eINSTANCE.createTable();
         factMultipleTable.setName("Fact_Multiple");
         factMultipleTable.getFeature().addAll(List.of(factMultipleDimKeyColumn, factMultipleValueColumn));
         databaseSchema.getOwnedElement().add(factMultipleTable);
 
-        Column level1MultipleKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level1MultipleKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         level1MultipleKeyColumn.setName("KEY");
         level1MultipleKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column level1MultipleNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level1MultipleNameColumn = RelationalFactory.eINSTANCE.createColumn();
         level1MultipleNameColumn.setName("NAME");
         level1MultipleNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
         level1MultipleNameColumn.setIsNullable(NullableType.COLUMN_NULLABLE);
 
-        Table level1MultipleTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table level1MultipleTable = RelationalFactory.eINSTANCE.createTable();
         level1MultipleTable.setName("Level_1_Multiple");
         level1MultipleTable.getFeature().addAll(List.of(level1MultipleKeyColumn, level1MultipleNameColumn));
         databaseSchema.getOwnedElement().add(level1MultipleTable);
 
-        Column level2MultipleKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level2MultipleKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         level2MultipleKeyColumn.setName("KEY");
         level2MultipleKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column level2MultipleNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level2MultipleNameColumn = RelationalFactory.eINSTANCE.createColumn();
         level2MultipleNameColumn.setName("NAME");
         level2MultipleNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
         level2MultipleNameColumn.setIsNullable(NullableType.COLUMN_NULLABLE);
 
-        Column level2MultipleL1KeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level2MultipleL1KeyColumn = RelationalFactory.eINSTANCE.createColumn();
         level2MultipleL1KeyColumn.setName("L1_KEY");
         level2MultipleL1KeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table level2MultipleTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table level2MultipleTable = RelationalFactory.eINSTANCE.createTable();
         level2MultipleTable.setName("Level_2_Multiple");
         level2MultipleTable.getFeature().addAll(List.of(level2MultipleKeyColumn, level2MultipleNameColumn, level2MultipleL1KeyColumn));
         databaseSchema.getOwnedElement().add(level2MultipleTable);
 
-        Column level3MultipleKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level3MultipleKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         level3MultipleKeyColumn.setName("KEY");
         level3MultipleKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column level3MultipleNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level3MultipleNameColumn = RelationalFactory.eINSTANCE.createColumn();
         level3MultipleNameColumn.setName("NAME");
         level3MultipleNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
         level3MultipleNameColumn.setIsNullable(NullableType.COLUMN_NULLABLE);
 
-        Column level3MultipleL2KeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column level3MultipleL2KeyColumn = RelationalFactory.eINSTANCE.createColumn();
         level3MultipleL2KeyColumn.setName("L2_KEY");
         level3MultipleL2KeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table level3MultipleTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table level3MultipleTable = RelationalFactory.eINSTANCE.createTable();
         level3MultipleTable.setName("Level_3_Multiple");
         level3MultipleTable.getFeature().addAll(List.of(level3MultipleKeyColumn, level3MultipleNameColumn, level3MultipleL2KeyColumn));
         databaseSchema.getOwnedElement().add(level3MultipleTable);

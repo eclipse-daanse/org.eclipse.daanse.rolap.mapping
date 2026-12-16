@@ -20,6 +20,7 @@ import java.util.List;
 import org.eclipse.daanse.rolap.mapping.model.provider.CatalogMappingSupplier;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ExplicitHierarchy;
@@ -28,7 +29,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.enumerations.NullableType;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -53,6 +53,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.14.08", source = Source.EMF, group = "Level") // NOSONAR
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -113,39 +114,39 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column employeeIdFactColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column employeeIdFactColumn = RelationalFactory.eINSTANCE.createColumn();
         employeeIdFactColumn.setName("employee_id");
         employeeIdFactColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column salaryFactColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column salaryFactColumn = RelationalFactory.eINSTANCE.createColumn();
         salaryFactColumn.setName("salary");
         salaryFactColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table factTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table factTable = RelationalFactory.eINSTANCE.createTable();
         factTable.setName(FACT);
         factTable.getFeature().addAll(List.of(employeeIdFactColumn, salaryFactColumn));
         databaseSchema.getOwnedElement().add(factTable);
 
-        Column employeeIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column employeeIdColumn = RelationalFactory.eINSTANCE.createColumn();
         employeeIdColumn.setName("employee_id");
         employeeIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column supervisorIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column supervisorIdColumn = RelationalFactory.eINSTANCE.createColumn();
         supervisorIdColumn.setName("supervisor_id");
         supervisorIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
         supervisorIdColumn.setIsNullable(NullableType.COLUMN_NULLABLE);
 
-        Column nameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column nameColumn = RelationalFactory.eINSTANCE.createColumn();
         nameColumn.setName("name");
         nameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column managementRroleColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column managementRroleColumn = RelationalFactory.eINSTANCE.createColumn();
         managementRroleColumn.setName("management_role");
         managementRroleColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table employeeTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table employeeTable = RelationalFactory.eINSTANCE.createTable();
         employeeTable.setName(EMPLOYEE);
         employeeTable.getFeature().addAll(List.of(employeeIdColumn, supervisorIdColumn, nameColumn, managementRroleColumn));
         databaseSchema.getOwnedElement().add(employeeTable);

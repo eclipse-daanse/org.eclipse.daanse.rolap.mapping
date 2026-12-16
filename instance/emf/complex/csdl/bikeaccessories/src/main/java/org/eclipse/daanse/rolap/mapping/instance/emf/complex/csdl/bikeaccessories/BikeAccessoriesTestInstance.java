@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.complex.csdl.bikeaccessories;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -37,7 +38,7 @@ public class BikeAccessoriesTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("ProductCategory", getClass().getResource("data/ProductCategory.csv"));
             put("ProductSubcategory", getClass().getResource("data/ProductSubcategory.csv"));
             put("Product", getClass().getResource("data/Product.csv"));

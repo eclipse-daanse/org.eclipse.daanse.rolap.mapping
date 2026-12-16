@@ -48,7 +48,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheck.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog level
-        catalogCheck.getQueryChecks().addAll(java.util.List.of(
+        catalogCheck.getQueryChecks().addAll(List.of(
             createQueryCheckForRoleAll()
             //createQueryCheckForRoleNone()
         ));

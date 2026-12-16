@@ -51,7 +51,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.format.CellFormatter;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.Cube;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubeConnector;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.Dimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.action.DrillThroughAction;
@@ -77,10 +76,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ParentChi
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.rolap.mapping.model.database.source.RelationalSource;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Row;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.RowSet;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.DataSlot;
-import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.InstanceFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SQLExpressionBaseMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ExpressionColumn;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlSelectSource;

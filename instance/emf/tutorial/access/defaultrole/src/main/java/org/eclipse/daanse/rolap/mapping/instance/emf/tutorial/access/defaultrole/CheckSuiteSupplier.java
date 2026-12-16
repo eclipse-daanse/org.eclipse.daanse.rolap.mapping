@@ -8,6 +8,9 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.access.defaultrole;
+import java.util.List;
+
+
 import org.eclipse.daanse.olap.check.model.check.CatalogCheck;
 import org.eclipse.daanse.olap.check.model.check.CellValueCheck;
 import org.eclipse.daanse.olap.check.model.check.ConnectionConfig;
@@ -50,7 +53,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckRole1.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog level
-        catalogCheckRole1.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckRole1.getQueryChecks().addAll(List.of(
             createQueryCheckForRole1()
         ));
 
@@ -64,7 +67,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckWithoutRole.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog level
-        catalogCheckWithoutRole.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckWithoutRole.getQueryChecks().addAll(List.of(
             createQueryCheckWithoutRole()
         ));
 

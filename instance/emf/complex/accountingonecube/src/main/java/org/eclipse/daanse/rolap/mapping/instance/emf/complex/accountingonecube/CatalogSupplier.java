@@ -18,6 +18,7 @@ import org.eclipse.daanse.rolap.mapping.model.provider.util.Expressions;
 import java.util.List;
 
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
@@ -60,7 +61,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.WritebackMeasure
 import org.eclipse.daanse.rolap.mapping.model.database.writeback.WritebackTable;
 
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubeFactory;
-import org.eclipse.daanse.rolap.mapping.model.olap.cube.Kpi;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MeasureFactory;
@@ -69,7 +69,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.TextAggMeasure;
 
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
-import org.eclipse.daanse.rolap.mapping.model.olap.dimension.NamedSet;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.TimeDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ExplicitHierarchy;
@@ -87,6 +86,7 @@ import org.osgi.service.component.annotations.Component;
 
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @MappingInstance(kind = Kind.COMPLEX, source = Source.EMF, number = "99.1.8", group = "Full Examples")
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -892,7 +892,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     }
 
     private static Column createColumn(String name,
-            org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType type) {
+            SQLSimpleType type) {
         Column c = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
         c.setName(name);
         c.setType(type);

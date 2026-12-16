@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.hierarchy.view;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -36,7 +37,7 @@ public class ViewTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("HT", getClass().getResource("data/HT.csv"));
             put("Fact", getClass().getResource("data/Fact.csv"));
         }};

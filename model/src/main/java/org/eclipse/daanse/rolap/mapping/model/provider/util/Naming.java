@@ -24,7 +24,6 @@ import org.eclipse.daanse.rolap.mapping.model.database.source.SqlSelectSource;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
-import org.eclipse.daanse.rolap.mapping.model.olap.dimension.Dimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.Hierarchy;
 import org.eclipse.daanse.rolap.mapping.model.olap.format.Formatter;
@@ -34,7 +33,10 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.util.Packages;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.ColumnSet;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
+
 /**
  * Fills missing {@code ModelElement.name}s from context — never overwriting a
  * set name — so every serialized catalog satisfies the mandatory CWM
@@ -107,9 +109,9 @@ public final class Naming {
     }
 
     private static boolean isSqlIdentity(ModelElement element) {
-        return element instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema
-                || element instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.ColumnSet
-                || element instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.Column
+        return element instanceof Schema
+                || element instanceof ColumnSet
+                || element instanceof Column
                 || element.eClass().getEPackage().getNsURI().startsWith("http://www.omg.org/spec/CWM");
     }
 

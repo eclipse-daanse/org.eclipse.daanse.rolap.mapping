@@ -23,6 +23,7 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ColumnInternalDataType;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
@@ -34,7 +35,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.MemberProperty;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -54,6 +54,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.06.02.02", source = Source.EMF, group = "Member") // NOSONAR
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -149,48 +150,48 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
         // Fact table columns
-        Column columnFactMemberId = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnFactMemberId = RelationalFactory.eINSTANCE.createColumn();
         columnFactMemberId.setName("MEMBER_ID");
         columnFactMemberId.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column columnFactValue = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnFactValue = RelationalFactory.eINSTANCE.createColumn();
         columnFactValue.setName("VALUE");
         columnFactValue.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        Table tableFact = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table tableFact = RelationalFactory.eINSTANCE.createTable();
         tableFact.setName("Fact");
         tableFact.getFeature().addAll(List.of(columnFactMemberId, columnFactValue));
         databaseSchema.getOwnedElement().add(tableFact);
 
         // Member table columns
-        Column columnMemberId = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberId = RelationalFactory.eINSTANCE.createColumn();
         columnMemberId.setName("ID");
         columnMemberId.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column columnMemberName = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberName = RelationalFactory.eINSTANCE.createColumn();
         columnMemberName.setName("NAME");
         columnMemberName.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column columnMemberLocation = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberLocation = RelationalFactory.eINSTANCE.createColumn();
         columnMemberLocation.setName("LOCATION");
         columnMemberLocation.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column columnMemberLatitude = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberLatitude = RelationalFactory.eINSTANCE.createColumn();
         columnMemberLatitude.setName("LATITUDE");
         columnMemberLatitude.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        Column columnMemberLongitude = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberLongitude = RelationalFactory.eINSTANCE.createColumn();
         columnMemberLongitude.setName("LONGITUDE");
         columnMemberLongitude.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        Column columnMemberDescription = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column columnMemberDescription = RelationalFactory.eINSTANCE.createColumn();
         columnMemberDescription.setName("DESCRIPTION");
         columnMemberDescription.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table tableMember = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table tableMember = RelationalFactory.eINSTANCE.createTable();
         tableMember.setName("Member");
         tableMember.getFeature().addAll(List.of(columnMemberId, columnMemberName, columnMemberLocation,
                 columnMemberLatitude, columnMemberLongitude, columnMemberDescription));

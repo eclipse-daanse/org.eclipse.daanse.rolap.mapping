@@ -33,28 +33,25 @@ import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.NamedColumnSets
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.RowSets;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.Schemas;
 import org.eclipse.daanse.sql.jdbc.api.DatabaseService;
+import org.eclipse.daanse.sql.jdbc.api.MetadataProvider;
 import org.eclipse.daanse.sql.model.schema.ColumnReference;
 import org.eclipse.daanse.sql.model.schema.SchemaReference;
 import org.eclipse.daanse.sql.model.schema.TableReference;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.ColumnSet;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.InlineTable;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Row;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.RowSet;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.DataSlot;
-import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.InstanceFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.DialectSqlView;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.NamedColumnSet;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.View;
 import org.eclipse.daanse.rolap.mapping.verifyer.api.VerificationResult;
 import org.eclipse.daanse.rolap.mapping.verifyer.basic.VerificationResultR;
 
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.util.Packages;
+
 public class JDBCSchemaWalker {
 
     public static final String TABLE = "Table";
@@ -155,7 +152,7 @@ public class JDBCSchemaWalker {
         try {
             TableReference tableReference = getTableReference(s.getName(), tableName);
             if (!databaseService.tableExists(databaseMetaData.getConnection(),
-                    org.eclipse.daanse.sql.jdbc.api.MetadataProvider.EMPTY, tableReference)) {
+                    MetadataProvider.EMPTY, tableReference)) {
                 String msg = String.format(TABLE_S_DOES_NOT_EXIST_IN_DATABASE, tableName);
                 results.add(new VerificationResultR(TABLE, msg, ERROR, DATABASE));
             } else {
@@ -176,7 +173,7 @@ public class JDBCSchemaWalker {
             TableReference tableReference = getTableReference(schemaName, table.getName());
             ColumnReference columnReference = new ColumnReference(Optional.of(tableReference), column.getName());
             if (!databaseService.columnExists(databaseMetaData.getConnection(),
-                    org.eclipse.daanse.sql.jdbc.api.MetadataProvider.EMPTY, columnReference)) {
+                    MetadataProvider.EMPTY, columnReference)) {
                 String msg =
                     String.format(COLUMN_S_DOES_NOT_EXIST_IN_TABLE_S, column.getName(), table.getName());
                 results.add(new VerificationResultR(TABLE, msg, ERROR, DATABASE));
@@ -239,7 +236,7 @@ public class JDBCSchemaWalker {
 
     }
 
-    private void checkColumnAttrebutes(org.eclipse.daanse.cwm.model.cwm.resource.relational.ColumnSet it, Column column) {
+    private void checkColumnAttrebutes(ColumnSet it, Column column) {
         if (column != null) {
             if (column.getName() == null) {
                 String message = String.format(TABLE_S_COLUMN_NAME_NOT_DEFINED, it.getName());
@@ -269,7 +266,7 @@ public class JDBCSchemaWalker {
         if (schema != null && !isEmpty(schema.getName())) {
             try {
                 List<SchemaReference> schemaList = databaseService.getSchemas(databaseMetaData.getConnection(),
-                        org.eclipse.daanse.sql.jdbc.api.MetadataProvider.EMPTY, null);
+                        MetadataProvider.EMPTY, null);
                 if (!isEmpty(schema.getName()) && !schemaList.stream().filter(sr -> schema.getName().equals(sr.name())).findFirst().isPresent()) {
                     String msg = String.format(SCHEMA_S_DOES_NOT_EXIST, schema);
                     results.add(new VerificationResultR(TABLE, msg, ERROR, DATABASE));

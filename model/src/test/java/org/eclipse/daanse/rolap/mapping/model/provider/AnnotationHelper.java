@@ -21,7 +21,6 @@ import static org.osgi.test.common.annotation.Property.ValueSource.TestUniqueId;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-import org.eclipse.daanse.rolap.mapping.model.provider.Constants;
 import org.osgi.test.common.annotation.Property;
 import org.osgi.test.common.annotation.Property.TemplateArgument;
 import org.osgi.test.common.annotation.Property.Type;

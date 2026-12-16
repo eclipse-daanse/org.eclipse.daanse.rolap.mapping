@@ -23,6 +23,7 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ExplicitHierarchy;
@@ -32,7 +33,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -52,6 +52,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.03.03.01", source = Source.EMF, group = "Hierarchy")//NOSONAR
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -133,47 +134,47 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column townIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column townIdColumn = RelationalFactory.eINSTANCE.createColumn();
         townIdColumn.setName("TOWN_ID");
         townIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column valueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valueColumn = RelationalFactory.eINSTANCE.createColumn();
         valueColumn.setName("VALUE");
         valueColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table table = RelationalFactory.eINSTANCE.createTable();
         table.setName("Fact");
         table.getFeature().addAll(List.of(townIdColumn, valueColumn));
         databaseSchema.getOwnedElement().add(table);
 
-        Column keyTownColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column keyTownColumn = RelationalFactory.eINSTANCE.createColumn();
         keyTownColumn.setName("ID");
         keyTownColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column nameTownColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column nameTownColumn = RelationalFactory.eINSTANCE.createColumn();
         nameTownColumn.setName("NAME");
         nameTownColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column idTownCountryIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column idTownCountryIdColumn = RelationalFactory.eINSTANCE.createColumn();
         idTownCountryIdColumn.setName("COUNTRY_ID");
         idTownCountryIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table tableTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table tableTown = RelationalFactory.eINSTANCE.createTable();
         tableTown.setName("Town");
         tableTown.getFeature().addAll(List.of(keyTownColumn, nameTownColumn, idTownCountryIdColumn));
         databaseSchema.getOwnedElement().add(tableTown);
 
-        Column keyCountryColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column keyCountryColumn = RelationalFactory.eINSTANCE.createColumn();
         keyCountryColumn.setName("ID");
         keyCountryColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column nameCountryColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column nameCountryColumn = RelationalFactory.eINSTANCE.createColumn();
         nameCountryColumn.setName("NAME");
         nameCountryColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table tableCountry = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table tableCountry = RelationalFactory.eINSTANCE.createTable();
         tableCountry.setName("Country");
         tableCountry.getFeature().addAll(List.of(keyCountryColumn, nameCountryColumn));
         databaseSchema.getOwnedElement().add(tableCountry);

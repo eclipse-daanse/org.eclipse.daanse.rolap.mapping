@@ -27,10 +27,12 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.sql.JDBCType;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Dictionary;
 import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.HashSet;
@@ -42,7 +44,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-import org.eclipse.daanse.rolap.mapping.instance.api.CatalogRef;
+import org.assertj.core.api.Assertions;
+import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.ModelElement;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage;
 import org.eclipse.daanse.rolap.mapping.instance.api.DocSection;
 import org.eclipse.daanse.rolap.mapping.instance.api.TutorialDescription;
 import org.eclipse.daanse.rolap.mapping.instance.api.TutorialDescriptionSupplier;
@@ -62,6 +66,7 @@ import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
+import org.eclipse.emf.ecore.xmi.XMIResource;
 import org.eclipse.emf.ecore.xmi.XMLResource;
 import org.eclipse.fennec.emf.osgi.annotation.require.RequireEMF;
 import org.eclipse.fennec.emf.osgi.constants.EMFNamespaces;
@@ -88,15 +93,16 @@ import org.eclipse.daanse.rolap.mapping.model.catalog.CatalogPackage;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SourcePackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubePackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.action.ActionPackage;
-import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubePackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MeasurePackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionPackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.HierarchyPackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.LevelPackage;
 import org.eclipse.daanse.rolap.mapping.model.olap.format.FormatPackage;
-import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionPackage;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLDataType;
+
 @ExtendWith(BundleContextExtension.class)
 @ExtendWith(ServiceExtension.class)
 @ExtendWith(ConfigurationExtension.class)
@@ -256,7 +262,7 @@ public class ResourceSetWriteReadTest {
         parentReadme.append("\n");
 
 
-        Catalog c = (Catalog) cm;
+        Catalog c = cm;
 
         URI uriCatalog = URI.createFileURI("catalog.xmi");
         Resource resourceCatalog = resourceSet.createResource(uriCatalog);
@@ -287,10 +293,10 @@ public class ResourceSetWriteReadTest {
         roots.add(c);
         List<String> orphans = new ArrayList<>();
         for (EObject eObject : sortedList) {
-            EObject root = org.eclipse.emf.ecore.util.EcoreUtil.getRootContainer(eObject);
-            if (root == c || root instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema
-                    || root instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLDataType
-                    || root instanceof org.eclipse.daanse.rolap.mapping.model.catalog.Catalog) {
+            EObject root = EcoreUtil.getRootContainer(eObject);
+            if (root == c || root instanceof Schema
+                    || root instanceof SQLDataType
+                    || root instanceof Catalog) {
                 // Schemas and SQL data types are shared vocabulary across
                 // catalogs — legitimate roots of their own. A FOREIGN Catalog
                 // root appears when this catalog imports elements owned by
@@ -300,12 +306,12 @@ public class ResourceSetWriteReadTest {
                 roots.add(root);
             } else {
                 orphans.add(root.eClass().getName() + " "
-                        + (root instanceof org.eclipse.daanse.cwm.model.cwm.objectmodel.core.ModelElement me
+                        + (root instanceof ModelElement me
                                 ? me.getName()
                                 : root.toString()));
             }
         }
-        org.assertj.core.api.Assertions.assertThat(orphans)
+        Assertions.assertThat(orphans)
                 .as("catalog %s: uncontained objects (must be owned by the Catalog or live in a Schema root)",
                         c.getName())
                 .isEmpty();
@@ -314,7 +320,7 @@ public class ResourceSetWriteReadTest {
         // fragment paths (e.g. /21/@ownedElement.18/@feature.0). IDs are derived
         // from the element type + name so cross-references render as
         // `xmi:id="_Table_TableOne"` / `type="_SQLSimpleType_VARCHAR_255"`.
-        if (resourceCatalog instanceof org.eclipse.emf.ecore.xmi.XMIResource xmi) {
+        if (resourceCatalog instanceof XMIResource xmi) {
             assignXmiIds(xmi, sortedList);
         }
         Map<Object, Object> options = new HashMap<>();
@@ -387,8 +393,8 @@ public class ResourceSetWriteReadTest {
                 // inline, not just href="…" stubs. Fixed-point iteration so
                 // e.g. PhysicalCube -> TableSource -> Table -> Column -> Type
                 // all get pulled along.
-                Map<EObject, EObject> pulled = new java.util.IdentityHashMap<>();
-                Set<EObject> pulledCopies = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                Map<EObject, EObject> pulled = new IdentityHashMap<>();
+                Set<EObject> pulledCopies = Collections.newSetFromMap(new IdentityHashMap<>());
                 for (int pass = 0; pass < 5; pass++) {
                     List<EObject> frontier = new ArrayList<>();
                     frontier.add(eoc);
@@ -399,7 +405,7 @@ public class ResourceSetWriteReadTest {
                         walk.add(node);
                         for (TreeIterator<EObject> ni = node.eAllContents(); ni.hasNext();) walk.add(ni.next());
                         for (EObject n : walk) {
-                            for (org.eclipse.emf.ecore.EReference ref : n.eClass().getEAllReferences()) {
+                            for (EReference ref : n.eClass().getEAllReferences()) {
                                 if (ref.isContainment() || ref.isContainer()) continue;
                                 if (ref.isMany()) {
                                     @SuppressWarnings("unchecked")
@@ -437,7 +443,7 @@ public class ResourceSetWriteReadTest {
                         r.getContents().add(cpy);
                     }
                 }
-                if (r instanceof org.eclipse.emf.ecore.xmi.XMIResource xmir) {
+                if (r instanceof XMIResource xmir) {
                     List<EObject> allIn = new ArrayList<>();
                     for (EObject root : r.getContents()) {
                         allIn.add(root);
@@ -759,7 +765,7 @@ public class ResourceSetWriteReadTest {
      * readable (e.g. {@code _Table_Sales}) instead of EMF's default positional
      * fragment paths (e.g. {@code /21/@ownedElement.18}).
      */
-    private void assignXmiIds(org.eclipse.emf.ecore.xmi.XMIResource xmi, List<EObject> elements) {
+    private void assignXmiIds(XMIResource xmi, List<EObject> elements) {
         // Track every id we've actually assigned (not just bases). This way a
         // disambiguated id like `_table_foo_1` can't later collide with a
         // naturally-derived `_table_foo_1` from a different element.
@@ -820,7 +826,7 @@ public class ResourceSetWriteReadTest {
     /** Build a short human-readable, lowercase id for an EObject. */
     private String idFor(EObject eo) {
         String typeName = eo.eClass().getName();
-        org.eclipse.emf.ecore.EStructuralFeature nameFeat = eo.eClass().getEStructuralFeature("name");
+        EStructuralFeature nameFeat = eo.eClass().getEStructuralFeature("name");
         Object nameVal = nameFeat != null ? eo.eGet(nameFeat) : null;
         String suffix;
         if (nameVal instanceof String s && !s.isBlank()) {
@@ -882,7 +888,7 @@ public class ResourceSetWriteReadTest {
                 "table", "view", "dimension", "hierarchy", "cube",
                 "primaryKey", "foreignKey", "column", "key", "query"}) {
             EStructuralFeature refFeat = eo.eClass().getEStructuralFeature(refName);
-            if (refFeat instanceof org.eclipse.emf.ecore.EReference ref
+            if (refFeat instanceof EReference ref
                     && !ref.isMany() && !ref.isContainment()) {
                 Object v = eo.eGet(ref);
                 if (v instanceof EObject target) {
@@ -904,17 +910,17 @@ public class ResourceSetWriteReadTest {
      * returned list has the redundant SQLSimpleTypes removed.
      */
     private List<EObject> deduplicateSqlTypes(List<EObject> sortedList) {
-        Map<String, org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType> canonical = new HashMap<>();
-        Map<org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType,
-                org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType> remap = new HashMap<>();
+        Map<String, SQLSimpleType> canonical = new HashMap<>();
+        Map<SQLSimpleType,
+                SQLSimpleType> remap = new HashMap<>();
         for (EObject eo : sortedList) {
-            if (!(eo instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType t)) {
+            if (!(eo instanceof SQLSimpleType t)) {
                 continue;
             }
             String key = t.getName() + "|" + t.getCharacterMaximumLength() + "|"
                     + t.getNumericPrecision() + "|" + t.getNumericScale() + "|"
                     + t.getNumericPrecisionRadix() + "|" + t.getDateTimePrecision();
-            org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType c = canonical.get(key);
+            SQLSimpleType c = canonical.get(key);
             if (c == null) {
                 canonical.put(key, t);
             } else if (c != t) {
@@ -926,23 +932,23 @@ public class ResourceSetWriteReadTest {
         }
         // Rewire Column.type (and any other cross-refs) to the canonical instance.
         for (EObject eo : sortedList) {
-            for (org.eclipse.emf.ecore.EReference ref : eo.eClass().getEAllReferences()) {
+            for (EReference ref : eo.eClass().getEAllReferences()) {
                 if (ref.isContainment() || ref.isContainer()) {
                     continue;
                 }
                 if (ref.isMany()) {
                     @SuppressWarnings("unchecked")
-                    java.util.List<EObject> refList = (java.util.List<EObject>) eo.eGet(ref);
+                    List<EObject> refList = (List<EObject>) eo.eGet(ref);
                     for (int i = 0; i < refList.size(); i++) {
                         EObject target = refList.get(i);
-                        if (target instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType tt
+                        if (target instanceof SQLSimpleType tt
                                 && remap.containsKey(tt)) {
                             refList.set(i, remap.get(tt));
                         }
                     }
                 } else {
                     Object target = eo.eGet(ref);
-                    if (target instanceof org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType tt
+                    if (target instanceof SQLSimpleType tt
                             && remap.containsKey(tt)) {
                         eo.eSet(ref, remap.get(tt));
                     }
@@ -969,7 +975,7 @@ public class ResourceSetWriteReadTest {
                 set = allRef(set, obj);
             }
 
-            for (org.eclipse.emf.ecore.EReference reference : eObject.eClass().getEAllReferences()) {
+            for (EReference reference : eObject.eClass().getEAllReferences()) {
                 if (reference.isContainment() || !eObject.eIsSet(reference)) {
                     continue;
                 }
@@ -980,8 +986,8 @@ public class ResourceSetWriteReadTest {
                     continue;
                 }
                 Object value = eObject.eGet(reference);
-                if (value instanceof java.util.List<?> list) {
-                    for (Object o : new java.util.ArrayList<>(list)) {
+                if (value instanceof List<?> list) {
+                    for (Object o : new ArrayList<>(list)) {
                         if (o instanceof EObject ref) {
                             set = allRef(set, ref);
                         }
@@ -1006,18 +1012,18 @@ public class ResourceSetWriteReadTest {
     static class EObjectComparator implements Comparator<EObject> {
 
         AtomicInteger COUNTER = new AtomicInteger(1);
-        Map<EClass, Integer> map = new HashMap<EClass, Integer>();
+        Map<EClass, Integer> map = new HashMap<>();
 
         EObjectComparator() {
             add(CatalogPackage.Literals.CATALOG);
 
             // CWM relational types
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.SCHEMA);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.TABLE);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.VIEW);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.COLUMN);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.FOREIGN_KEY);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.PRIMARY_KEY);
+            add(RelationalPackage.Literals.SCHEMA);
+            add(RelationalPackage.Literals.TABLE);
+            add(RelationalPackage.Literals.VIEW);
+            add(RelationalPackage.Literals.COLUMN);
+            add(RelationalPackage.Literals.FOREIGN_KEY);
+            add(RelationalPackage.Literals.PRIMARY_KEY);
 
             // Daanse extensions
             add(org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalPackage.Literals.DIALECT_SQL_VIEW);
@@ -1110,7 +1116,7 @@ public class ResourceSetWriteReadTest {
     static class CheckSuiteEObjectComparator implements Comparator<EObject> {
 
         AtomicInteger COUNTER = new AtomicInteger(1);
-        Map<EClass, Integer> map = new HashMap<EClass, Integer>();
+        Map<EClass, Integer> map = new HashMap<>();
 
         CheckSuiteEObjectComparator() {
             add(OlapCheckPackage.Literals.CATALOG_CHECK);

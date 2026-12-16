@@ -55,7 +55,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckRoleAll.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog level
-        catalogCheckRoleAll.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckRoleAll.getQueryChecks().addAll(List.of(
             createQueryCheckForRoleAll()
         ));
 
@@ -69,7 +69,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckRoleAllDimWithCubeGrand.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog level
-        catalogCheckRoleAllDimWithCubeGrand.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckRoleAllDimWithCubeGrand.getQueryChecks().addAll(List.of(
             createQueryCheckForRoleAllDimWithCubeGrand()
         ));
 

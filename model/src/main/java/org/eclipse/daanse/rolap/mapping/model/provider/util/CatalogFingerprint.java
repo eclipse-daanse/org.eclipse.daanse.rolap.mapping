@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.SQLSimpleType;
 import org.eclipse.daanse.rolap.mapping.model.access.common.CommonPackage;
 import org.eclipse.daanse.rolap.mapping.model.access.olap.OlapPackage;
@@ -329,12 +330,12 @@ public final class CatalogFingerprint {
         EClassRankComparator() {
             add(CatalogPackage.Literals.CATALOG);
 
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.SCHEMA);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.TABLE);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.VIEW);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.COLUMN);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.FOREIGN_KEY);
-            add(org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.Literals.PRIMARY_KEY);
+            add(RelationalPackage.Literals.SCHEMA);
+            add(RelationalPackage.Literals.TABLE);
+            add(RelationalPackage.Literals.VIEW);
+            add(RelationalPackage.Literals.COLUMN);
+            add(RelationalPackage.Literals.FOREIGN_KEY);
+            add(RelationalPackage.Literals.PRIMARY_KEY);
 
             add(org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalPackage.Literals.DIALECT_SQL_VIEW);
             add(org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalPackage.Literals.EXPRESSION_COLUMN);

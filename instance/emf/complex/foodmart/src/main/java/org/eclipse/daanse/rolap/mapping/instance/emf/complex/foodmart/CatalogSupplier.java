@@ -64,7 +64,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ParentChi
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ParentChildLink;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ExpressionColumn;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
@@ -90,7 +89,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MeasureFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.HierarchyFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.LevelFactory;
-import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.enumerations.NullableType;
 @MappingInstance(kind = Kind.COMPLEX, source = Source.EMF, number = "99.1.4", group = "Full Examples")
@@ -2342,7 +2340,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT4.getDialects().add("generic");
         MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT4.setBody("(case when sales_fact_1997.promotion_id = 0 then 0 else sales_fact_1997.store_sales end)");
 
-        MEASURE_PROMOTION_SALES_COL = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        MEASURE_PROMOTION_SALES_COL = RelationalFactory.eINSTANCE.createExpressionColumn();
         MEASURE_PROMOTION_SALES_COL.getSqls().addAll(List.of(MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT1, MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT2,
                 MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT3, MEASURE_PROMOTION_SALES_COL_SQL_STATEMENT4));
         MEASURE_PROMOTION_SALES_COL.setType(SQLSimpleTypes.decimalType(18, 4));
@@ -2356,7 +2354,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         MEASURE_WAREHOUSE_PROFIT_COL_SQL_STATEMENT2.setBody("\"warehouse_sales\" - \"inventory_fact_1997\".\"" +
                 "warehouse_cost\"");
 
-        MEASURE_WAREHOUSE_PROFIT_COL = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        MEASURE_WAREHOUSE_PROFIT_COL = RelationalFactory.eINSTANCE.createExpressionColumn();
         MEASURE_WAREHOUSE_PROFIT_COL.getSqls().addAll(List.of(MEASURE_WAREHOUSE_PROFIT_COL_SQL_STATEMENT1, MEASURE_WAREHOUSE_PROFIT_COL_SQL_STATEMENT2));
         MEASURE_WAREHOUSE_PROFIT_COL.setType(SQLSimpleTypes.decimalType(18, 4));
 
@@ -3202,7 +3200,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         NAME_COL_SQL_STATEMENT7.getDialects().addAll(List.of("generic"));
         NAME_COL_SQL_STATEMENT7.setBody("fullname");
 
-        SQL_EXPRESSION_COLUMN_NAME = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        SQL_EXPRESSION_COLUMN_NAME = RelationalFactory.eINSTANCE.createExpressionColumn();
         SQL_EXPRESSION_COLUMN_NAME.getSqls().addAll(List.of(NAME_COL_SQL_STATEMENT1, NAME_COL_SQL_STATEMENT2, NAME_COL_SQL_STATEMENT3, NAME_COL_SQL_STATEMENT4,
                 NAME_COL_SQL_STATEMENT5, NAME_COL_SQL_STATEMENT6, NAME_COL_SQL_STATEMENT7));
         SQL_EXPRESSION_COLUMN_NAME.setType(SQLSimpleTypes.Sql99.varcharType());
@@ -3231,7 +3229,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         NAME_ORDER_COL_SQL_STATEMENT6.getDialects().addAll(List.of("generic"));
         NAME_ORDER_COL_SQL_STATEMENT6.setBody("fullname");
 
-        SQL_EXPRESSION_COLUMN_NAME_ORDER = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        SQL_EXPRESSION_COLUMN_NAME_ORDER = RelationalFactory.eINSTANCE.createExpressionColumn();
         SQL_EXPRESSION_COLUMN_NAME_ORDER.getSqls().addAll(List.of(NAME_ORDER_COL_SQL_STATEMENT1, NAME_ORDER_COL_SQL_STATEMENT2, NAME_ORDER_COL_SQL_STATEMENT3, NAME_ORDER_COL_SQL_STATEMENT4,
                 NAME_ORDER_COL_SQL_STATEMENT5, NAME_ORDER_COL_SQL_STATEMENT6));
         SQL_EXPRESSION_COLUMN_NAME_ORDER.setType(SQLSimpleTypes.Sql99.varcharType());

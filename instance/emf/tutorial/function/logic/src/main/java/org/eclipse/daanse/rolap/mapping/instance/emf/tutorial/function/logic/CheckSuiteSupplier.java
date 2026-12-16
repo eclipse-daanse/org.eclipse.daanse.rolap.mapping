@@ -12,8 +12,6 @@
  */
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.function.logic;
 
-import java.util.List;
-
 import org.eclipse.daanse.olap.check.model.check.CatalogCheck;
 import org.eclipse.daanse.olap.check.model.check.CellValueCheck;
 import org.eclipse.daanse.olap.check.model.check.CubeCheck;

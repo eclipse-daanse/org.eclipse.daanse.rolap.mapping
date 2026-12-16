@@ -23,11 +23,11 @@ import org.eclipse.daanse.rolap.mapping.instance.api.MappingInstance;
 import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.WritebackMeasure;
@@ -46,6 +46,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MeasureFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.05.04", source = Source.EMF, group = "Writeback") // NOSONAR
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -79,46 +80,46 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column valColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valColumn = RelationalFactory.eINSTANCE.createColumn();
         valColumn.setName("VAL");
         valColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column val1Column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column val1Column = RelationalFactory.eINSTANCE.createColumn();
         val1Column.setName("VAL1");
         val1Column.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column l2Column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column l2Column = RelationalFactory.eINSTANCE.createColumn();
         l2Column.setName("VALUE");
         l2Column.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table table = RelationalFactory.eINSTANCE.createTable();
         table.setName(FACT);
         table.getFeature().addAll(List.of(valColumn, val1Column, l2Column));
         databaseSchema.getOwnedElement().add(table);
 
-        Column factwbValColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factwbValColumn = RelationalFactory.eINSTANCE.createColumn();
         factwbValColumn.setName("VAL");
         factwbValColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column factwbVal1Column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factwbVal1Column = RelationalFactory.eINSTANCE.createColumn();
         factwbVal1Column.setName("VAL1");
         factwbVal1Column.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column factwbL2Column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factwbL2Column = RelationalFactory.eINSTANCE.createColumn();
         factwbL2Column.setName("VALUE");
         factwbL2Column.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column factwbIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factwbIdColumn = RelationalFactory.eINSTANCE.createColumn();
         factwbIdColumn.setName("ID");
         factwbIdColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column factwbUserColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column factwbUserColumn = RelationalFactory.eINSTANCE.createColumn();
         factwbUserColumn.setName("USER");
         factwbUserColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table factwbTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table factwbTable = RelationalFactory.eINSTANCE.createTable();
         factwbTable.setName("FACTWB");
         factwbTable.getFeature()
                 .addAll(List.of(factwbValColumn, factwbVal1Column, factwbL2Column, factwbIdColumn, factwbUserColumn));

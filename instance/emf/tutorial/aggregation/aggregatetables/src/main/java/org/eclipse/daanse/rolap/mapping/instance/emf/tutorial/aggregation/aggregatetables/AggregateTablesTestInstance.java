@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.aggregation.aggregatetables;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -36,7 +37,7 @@ public class AggregateTablesTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("PRODUCT_CLASS", getClass().getResource("data/PRODUCT_CLASS.csv"));
             put("PRODUCT", getClass().getResource("data/PRODUCT.csv"));
             put("SALES_FACT_1997", getClass().getResource("data/SALES_FACT_1997.csv"));
