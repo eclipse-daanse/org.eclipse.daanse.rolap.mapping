@@ -31,7 +31,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.OrderedColumn;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ExpressionColumn;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
@@ -137,7 +136,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         nameSql.getDialects().addAll(List.of("generic", "h2"));
         nameSql.setBody("\"KEY\" || ' ' || \"KEY1\"");
 
-        ExpressionColumn nameExpressionColumn = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        ExpressionColumn nameExpressionColumn = RelationalFactory.eINSTANCE.createExpressionColumn();
         nameExpressionColumn.setName("nameExpression");
         nameExpressionColumn.getSqls().add(nameSql);
 
@@ -148,7 +147,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         keySql2.getDialects().addAll(List.of("h2"));
         keySql2.setBody("\"KEY1\" || ' ' || \"KEY\"");
 
-        ExpressionColumn keyExpression = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        ExpressionColumn keyExpression = RelationalFactory.eINSTANCE.createExpressionColumn();
         keyExpression.setName("keyExpression");
         keyExpression.getSqls().addAll(List.of(keySql1, keySql2));
 
@@ -159,7 +158,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         captionSql2.getDialects().addAll(List.of("h2"));
         captionSql2.setBody("\"KEY1\" || '___' || \"KEY\"");
 
-        ExpressionColumn captionExpression = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        ExpressionColumn captionExpression = RelationalFactory.eINSTANCE.createExpressionColumn();
         captionExpression.setName("captionExpression");
         captionExpression.getSqls().addAll(List.of(captionSql1, captionSql2));
 
@@ -167,7 +166,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         ordinalSql1.getDialects().addAll(List.of("generic", "h2"));
         ordinalSql1.setBody("\"KEY\" || '___' || \"KEY1\"");
 
-        ExpressionColumn ordinalExpression = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        ExpressionColumn ordinalExpression = RelationalFactory.eINSTANCE.createExpressionColumn();
         ordinalExpression.setName("ordinalExpression");
         ordinalExpression.getSqls().addAll(List.of(ordinalSql1));
 

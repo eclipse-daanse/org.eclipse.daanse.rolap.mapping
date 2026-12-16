@@ -23,6 +23,7 @@ import org.eclipse.daanse.rolap.mapping.instance.api.Source;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.AvgMeasure;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.CountMeasure;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
@@ -33,7 +34,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.MinMeasure;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -51,6 +51,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.HierarchyFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.LevelFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
+
 @MappingInstance(kind = Kind.COMPLEX, source = Source.EMF, number = "99.1.6", group = "Full Examples")
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -225,115 +226,115 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     static {
         // Initialize Parcels (Fact) columns
-        COLUMN_PARCEL_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_PARCEL_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_PARCEL_ID_FACT.setName("parcel_id");
         COLUMN_PARCEL_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_WIDTH_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_WIDTH_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_WIDTH_FACT.setName("width");
         COLUMN_WIDTH_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        COLUMN_DEPTH_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DEPTH_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DEPTH_FACT.setName("depth");
         COLUMN_DEPTH_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        COLUMN_HEIGHT_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_HEIGHT_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_HEIGHT_FACT.setName("height");
         COLUMN_HEIGHT_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        COLUMN_TYPE_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_TYPE_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_TYPE_ID_FACT.setName("type_id");
         COLUMN_TYPE_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_DEFECT_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DEFECT_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DEFECT_ID_FACT.setName("defect_id");
         COLUMN_DEFECT_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_DELIVERABLE_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DELIVERABLE_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DELIVERABLE_FACT.setName("deliverable");
         COLUMN_DELIVERABLE_FACT.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_CUSTOMS_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_CUSTOMS_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_CUSTOMS_FACT.setName("customs");
         COLUMN_CUSTOMS_FACT.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_RETURN_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_RETURN_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_RETURN_FACT.setName("return_status");
         COLUMN_RETURN_FACT.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_SENDER_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_SENDER_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_SENDER_ID_FACT.setName("sender_id");
         COLUMN_SENDER_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_RECEIVER_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_RECEIVER_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_RECEIVER_ID_FACT.setName("receiver_id");
         COLUMN_RECEIVER_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_DROP_OFF_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DROP_OFF_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DROP_OFF_ID_FACT.setName("drop_off_id");
         COLUMN_DROP_OFF_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_DELIVERY_ID_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DELIVERY_ID_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DELIVERY_ID_FACT.setName("delivery_id");
         COLUMN_DELIVERY_ID_FACT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_POSTAGE_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_POSTAGE_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_POSTAGE_FACT.setName("postage");
         COLUMN_POSTAGE_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        COLUMN_INSURANCE_VALUE_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_INSURANCE_VALUE_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_INSURANCE_VALUE_FACT.setName("insurance_value");
         COLUMN_INSURANCE_VALUE_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        COLUMN_WEIGHT_FACT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_WEIGHT_FACT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_WEIGHT_FACT.setName("weight");
         COLUMN_WEIGHT_FACT.setType(SQLSimpleTypes.decimalType(18, 4));
 
         // Initialize Parcel Type Table columns
-        COLUMN_TYPE_ID_TYPE = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_TYPE_ID_TYPE = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_TYPE_ID_TYPE.setName("type_id");
         COLUMN_TYPE_ID_TYPE.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_TYPE_NAME_TYPE = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_TYPE_NAME_TYPE = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_TYPE_NAME_TYPE.setName("type_name");
         COLUMN_TYPE_NAME_TYPE.setType(SQLSimpleTypes.Sql99.varcharType());
 
         // Initialize Defect Table columns
-        COLUMN_DEFECT_ID_DEFECT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DEFECT_ID_DEFECT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DEFECT_ID_DEFECT.setName("defect_id");
         COLUMN_DEFECT_ID_DEFECT.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_DEFECT_NAME_DEFECT = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_DEFECT_NAME_DEFECT = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_DEFECT_NAME_DEFECT.setName("defect_name");
         COLUMN_DEFECT_NAME_DEFECT.setType(SQLSimpleTypes.Sql99.varcharType());
 
         // Initialize Address Table columns
-        COLUMN_ADDRESS_ID_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_ADDRESS_ID_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_ADDRESS_ID_ADDRESS.setName("address_id");
         COLUMN_ADDRESS_ID_ADDRESS.setType(SQLSimpleTypes.Sql99.integerType());
 
-        COLUMN_CONTINENT_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_CONTINENT_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_CONTINENT_ADDRESS.setName("continent");
         COLUMN_CONTINENT_ADDRESS.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_COUNTRY_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_COUNTRY_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_COUNTRY_ADDRESS.setName("country");
         COLUMN_COUNTRY_ADDRESS.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_CITY_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_CITY_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_CITY_ADDRESS.setName("city");
         COLUMN_CITY_ADDRESS.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_POSTAL_CODE_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_POSTAL_CODE_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_POSTAL_CODE_ADDRESS.setName("postal_code");
         COLUMN_POSTAL_CODE_ADDRESS.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        COLUMN_STREET_ADDRESS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        COLUMN_STREET_ADDRESS = RelationalFactory.eINSTANCE.createColumn();
         COLUMN_STREET_ADDRESS.setName("street");
         COLUMN_STREET_ADDRESS.setType(SQLSimpleTypes.Sql99.varcharType());
 
         // Initialize tables
-        TABLE_PARCELS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        TABLE_PARCELS = RelationalFactory.eINSTANCE.createTable();
         TABLE_PARCELS.setName("parcels");
         TABLE_PARCELS.getFeature()
                 .addAll(List.of(COLUMN_PARCEL_ID_FACT, COLUMN_WIDTH_FACT, COLUMN_DEPTH_FACT, COLUMN_HEIGHT_FACT,
@@ -341,15 +342,15 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
                         COLUMN_RETURN_FACT, COLUMN_SENDER_ID_FACT, COLUMN_RECEIVER_ID_FACT, COLUMN_DROP_OFF_ID_FACT,
                         COLUMN_DELIVERY_ID_FACT, COLUMN_POSTAGE_FACT, COLUMN_INSURANCE_VALUE_FACT, COLUMN_WEIGHT_FACT));
 
-        TABLE_PARCEL_TYPES = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        TABLE_PARCEL_TYPES = RelationalFactory.eINSTANCE.createTable();
         TABLE_PARCEL_TYPES.setName("parcel_types");
         TABLE_PARCEL_TYPES.getFeature().addAll(List.of(COLUMN_TYPE_ID_TYPE, COLUMN_TYPE_NAME_TYPE));
 
-        TABLE_DEFECTS = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        TABLE_DEFECTS = RelationalFactory.eINSTANCE.createTable();
         TABLE_DEFECTS.setName("defects");
         TABLE_DEFECTS.getFeature().addAll(List.of(COLUMN_DEFECT_ID_DEFECT, COLUMN_DEFECT_NAME_DEFECT));
 
-        TABLE_ADDRESSES = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        TABLE_ADDRESSES = RelationalFactory.eINSTANCE.createTable();
         TABLE_ADDRESSES.setName("addresses");
         TABLE_ADDRESSES.getFeature().addAll(List.of(COLUMN_ADDRESS_ID_ADDRESS, COLUMN_CONTINENT_ADDRESS,
                 COLUMN_COUNTRY_ADDRESS, COLUMN_CITY_ADDRESS, COLUMN_POSTAL_CODE_ADDRESS, COLUMN_STREET_ADDRESS));
@@ -654,7 +655,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         CUBE_PARCELS.getMeasureGroups().add(MEASUREGROUP_PARCELS);
 
         // Initialize database schema and catalog
-        DATABASE_SCHEMA_PARCEL = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        DATABASE_SCHEMA_PARCEL = RelationalFactory.eINSTANCE.createSchema();
         DATABASE_SCHEMA_PARCEL.getOwnedElement()
                 .addAll(List.of(TABLE_PARCELS, TABLE_PARCEL_TYPES, TABLE_DEFECTS, TABLE_ADDRESSES));
 

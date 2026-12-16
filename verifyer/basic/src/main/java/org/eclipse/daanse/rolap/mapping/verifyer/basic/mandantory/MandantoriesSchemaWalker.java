@@ -20,8 +20,12 @@ import static org.eclipse.daanse.rolap.mapping.verifyer.basic.SchemaWalkerMessag
 
 import java.lang.reflect.Method;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeSet;
 
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.Columns;
@@ -43,6 +47,7 @@ import org.eclipse.daanse.rolap.mapping.model.database.aggregation.ExplicitAggre
 import org.eclipse.daanse.rolap.mapping.model.database.aggregation.PatternAggregationTable;
 import org.eclipse.daanse.rolap.mapping.model.database.aggregation.AggregationTable;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.Expression;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.TaggedValue;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.BaseMeasure;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.CalculatedMember;
@@ -52,6 +57,7 @@ import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.ColumnBaseMeasure;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.Cube;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.CubeConnector;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.Row;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.Dimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
@@ -66,18 +72,17 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.format.MemberFormatter;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.MemberProperty;
 import org.eclipse.daanse.rolap.mapping.model.olap.format.MemberPropertyFormatter;
+import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.NamedSet;
 import org.eclipse.daanse.rolap.mapping.model.Parameter;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ParentChildHierarchy;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ParentChildLink;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.DataSlot;
-import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.InstanceFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SQLExpressionBaseMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlSelectSource;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.NamedColumnSet;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableQueryOptimizationHint;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.TimeDimension;
@@ -100,6 +105,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.util.Packages;
+
 public class MandantoriesSchemaWalker extends AbstractSchemaWalker {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MandantoriesSchemaWalker.class);
@@ -669,7 +675,7 @@ public class MandantoriesSchemaWalker extends AbstractSchemaWalker {
                     ERROR, Cause.SCHEMA));
             }
             if (inlineTable.getExtent() == null
-                || inlineTable.getExtent().getOwnedElement().stream().noneMatch(org.eclipse.daanse.cwm.model.cwm.resource.relational.Row.class::isInstance)) {
+                || inlineTable.getExtent().getOwnedElement().stream().noneMatch(Row.class::isInstance)) {
                 results.add(new VerificationResultR(INLINE_TABLE, INLINE_TABLE_ROWS_MUST_BE_SET,
                     ERROR, Cause.SCHEMA));
             }
@@ -1222,7 +1228,7 @@ if(cube instanceof VirtualCube vcube) {
         return null;
     }
 
-    private static String body(org.eclipse.daanse.cwm.model.cwm.objectmodel.core.Expression e) {
+    private static String body(Expression e) {
         return e == null ? null : e.getBody();
     }
 
@@ -1232,27 +1238,27 @@ if(cube instanceof VirtualCube vcube) {
      * (element, type, language) (error), no orphan Descriptions (warning).
      */
     private void checkBusinessInformation(Catalog catalog) {
-        java.util.Set<EObject> roots = new java.util.LinkedHashSet<>();
+        Set<EObject> roots = new LinkedHashSet<>();
         roots.add(EcoreUtil.getRootContainer(catalog));
         Packages.available(catalog, Schema.class).forEach(s -> roots.add(EcoreUtil.getRootContainer(s)));
-        java.util.Set<String> seen = new java.util.HashSet<>();
+        Set<String> seen = new HashSet<>();
         for (EObject root : roots) {
             // Cross-file references (the import concept) resolve lazily; a
             // broken href surfaces as an unresolved proxy - report it.
-            org.eclipse.emf.ecore.util.EcoreUtil.UnresolvedProxyCrossReferencer.find(root)
+            EcoreUtil.UnresolvedProxyCrossReferencer.find(root)
                 .keySet().forEach(proxy -> results.add(new VerificationResultR(BUSINESS_INFORMATION,
                     String.format(UNRESOLVED_PROXY,
-                        org.eclipse.emf.ecore.util.EcoreUtil.getURI(proxy)),
+                        EcoreUtil.getURI(proxy)),
                     ERROR, Cause.SCHEMA)));
         }
         for (EObject root : roots) {
-            java.util.Iterator<EObject> it = root.eAllContents();
+            Iterator<EObject> it = root.eAllContents();
             while (it.hasNext()) {
                 EObject next = it.next();
                 if (next instanceof Description description) {
                     checkDescription(description, seen);
-                } else if (next instanceof org.eclipse.daanse.cwm.model.cwm.objectmodel.core.TaggedValue taggedValue
-                        && !org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper
+                } else if (next instanceof TaggedValue taggedValue
+                        && !CwmHelper
                                 .followsNamingScheme(taggedValue.getTag())) {
                     String owner = taggedValue.eContainer() instanceof ModelElement modelElement
                             ? modelElement.getName() : null;
@@ -1264,10 +1270,10 @@ if(cube instanceof VirtualCube vcube) {
         }
     }
 
-    private void checkDescription(Description description, java.util.Set<String> seen) {
+    private void checkDescription(Description description, Set<String> seen) {
         String language = description.getLanguage();
         // canonical means: already the BCP-47 form, or the neutral tag itself
-        if (language == null || !(org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper.LANGUAGE_NEUTRAL
+        if (language == null || !(CwmHelper.LANGUAGE_NEUTRAL
                 .equals(language)
                 || Descriptions.languageTag(language).filter(language::equals).isPresent())) {
             results.add(new VerificationResultR(BUSINESS_INFORMATION,

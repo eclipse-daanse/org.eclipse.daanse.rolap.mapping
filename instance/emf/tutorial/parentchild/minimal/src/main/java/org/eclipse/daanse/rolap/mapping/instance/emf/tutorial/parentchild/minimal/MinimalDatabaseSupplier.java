@@ -9,6 +9,7 @@
  */
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.parentchild.minimal;
 
+import org.eclipse.daanse.cwm.model.cwm.objectmodel.core.util.Packages;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.cwm.testkit.api.DatabaseSupplier;
 
@@ -16,6 +17,6 @@ public class MinimalDatabaseSupplier implements DatabaseSupplier {
 
     @Override
     public Schema schema() {
-        return org.eclipse.daanse.cwm.model.cwm.objectmodel.core.util.Packages.available(new CatalogSupplier().get(), org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema.class).get(0);
+        return Packages.available(new CatalogSupplier().get(), Schema.class).get(0);
     }
 }

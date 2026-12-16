@@ -32,7 +32,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.OrderedColumn;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.relational.ExpressionColumn;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SqlStatement;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
@@ -142,7 +141,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         sqlStatement.getDialects().add("generic");
         sqlStatement.getDialects().add("h2");
 
-        ExpressionColumn c = org.eclipse.daanse.rolap.mapping.model.database.relational.RelationalFactory.eINSTANCE.createExpressionColumn();
+        ExpressionColumn c = RelationalFactory.eINSTANCE.createExpressionColumn();
         c.setName("sql_expression");
         c.getSqls().add(sqlStatement);
 

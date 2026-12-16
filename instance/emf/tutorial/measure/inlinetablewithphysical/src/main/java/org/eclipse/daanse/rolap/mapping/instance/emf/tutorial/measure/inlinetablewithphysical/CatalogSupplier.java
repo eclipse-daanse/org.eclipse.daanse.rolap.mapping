@@ -34,9 +34,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Row;
-import org.eclipse.daanse.cwm.model.cwm.resource.relational.RowSet;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.DataSlot;
 import org.eclipse.daanse.cwm.model.cwm.objectmodel.instance.InstanceFactory;
@@ -144,30 +142,30 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column townKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column townKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         townKeyColumn.setName("KEY");
         townKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column townCountryKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column townCountryKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         townCountryKeyColumn.setName("KEY_COUNTRY");
         townCountryKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column townNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column townNameColumn = RelationalFactory.eINSTANCE.createColumn();
         townNameColumn.setName("NAME");
         townNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table townTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table townTable = RelationalFactory.eINSTANCE.createTable();
         townTable.setName("TOWN");
         townTable.getFeature().addAll(List.of(townKeyColumn, townCountryKeyColumn, townNameColumn));
         databaseSchema.getOwnedElement().add(townTable);
 
-        Column countryKeyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column countryKeyColumn = RelationalFactory.eINSTANCE.createColumn();
         countryKeyColumn.setName("KEY");
         countryKeyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column countryNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column countryNameColumn = RelationalFactory.eINSTANCE.createColumn();
         countryNameColumn.setName("NAME");
         countryNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
@@ -202,11 +200,11 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
         databaseSchema.getOwnedElement().add(countryTable);
 
-        Column keyColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column keyColumn = RelationalFactory.eINSTANCE.createColumn();
         keyColumn.setName("KEY");
         keyColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column valueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valueColumn = RelationalFactory.eINSTANCE.createColumn();
         valueColumn.setName("VALUE");
         valueColumn.setType(SQLSimpleTypes.Sql99.doublePrecisionType());
 

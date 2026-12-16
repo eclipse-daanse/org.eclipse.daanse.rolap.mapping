@@ -16,7 +16,6 @@ import org.eclipse.daanse.olap.check.model.check.ConnectionConfig;
 import org.eclipse.daanse.olap.check.model.check.CubeAttribute;
 import org.eclipse.daanse.olap.check.model.check.CubeAttributeCheck;
 import org.eclipse.daanse.olap.check.model.check.CubeCheck;
-import org.eclipse.daanse.olap.check.model.check.MatchMode;
 import org.eclipse.daanse.olap.check.model.check.MeasureAttribute;
 import org.eclipse.daanse.olap.check.model.check.MeasureAttributeCheck;
 import org.eclipse.daanse.olap.check.model.check.MeasureCheck;
@@ -45,7 +44,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckRoleAll.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog
-        catalogCheckRoleAll.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckRoleAll.getQueryChecks().addAll(List.of(
             createQueryCheckForRoleAll()
         ));
 
@@ -60,7 +59,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
         catalogCheckRoleNone.getCubeChecks().add(createCubeCheck());
 
         // Add query checks at catalog
-        catalogCheckRoleNone.getQueryChecks().addAll(java.util.List.of(
+        catalogCheckRoleNone.getQueryChecks().addAll(List.of(
             createQueryCheckForRoleNone()
         ));
 

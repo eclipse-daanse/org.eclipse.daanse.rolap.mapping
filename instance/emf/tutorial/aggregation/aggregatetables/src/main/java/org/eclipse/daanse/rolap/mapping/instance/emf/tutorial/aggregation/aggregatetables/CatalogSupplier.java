@@ -28,6 +28,7 @@ import org.eclipse.daanse.rolap.mapping.model.database.aggregation.AggregationMe
 import org.eclipse.daanse.rolap.mapping.model.database.aggregation.ExplicitAggregationTable;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionConnector;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.ExplicitHierarchy;
@@ -37,7 +38,6 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.MeasureGroup;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.PhysicalCube;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
-import org.eclipse.daanse.rolap.mapping.model.RolapMappingFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.StandardDimension;
 import org.eclipse.daanse.rolap.mapping.model.olap.cube.measure.SumMeasure;
 import org.eclipse.daanse.rolap.mapping.model.database.source.TableSource;
@@ -58,6 +58,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.hierarchy.level.Lev
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class, TutorialDescriptionSupplier.class })
 @MappingInstance(kind = Kind.TUTORIAL, number = "2.08.02", source = Source.EMF, group = "Aggregation") // NOSONAR
 public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescriptionSupplier {
@@ -142,73 +143,73 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column productIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productIdColumn = RelationalFactory.eINSTANCE.createColumn();
         productIdColumn.setName("PRODUCT_ID");
         productIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column storeCostColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column storeCostColumn = RelationalFactory.eINSTANCE.createColumn();
         storeCostColumn.setName("STORE_COST");
         storeCostColumn.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        Table salesFact1997 = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table salesFact1997 = RelationalFactory.eINSTANCE.createTable();
         salesFact1997.setName(SALES_FACT_1997);
         salesFact1997.getFeature().addAll(List.of(productIdColumn, storeCostColumn));
         databaseSchema.getOwnedElement().add(salesFact1997);
 
-        Column productProductClassIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productProductClassIdColumn = RelationalFactory.eINSTANCE.createColumn();
         productProductClassIdColumn.setName("PRODUCT_CLASS_ID");
         productProductClassIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column productProductIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productProductIdColumn = RelationalFactory.eINSTANCE.createColumn();
         productProductIdColumn.setName("PRODUCT_ID");
         productProductIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column productBrandNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productBrandNameColumn = RelationalFactory.eINSTANCE.createColumn();
         productBrandNameColumn.setName("brand_name");
         productBrandNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column productProductNameColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productProductNameColumn = RelationalFactory.eINSTANCE.createColumn();
         productProductNameColumn.setName("product_name");
         productProductNameColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table productTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table productTable = RelationalFactory.eINSTANCE.createTable();
         productTable.setName("PRODUCT");
         productTable.getFeature().addAll(List.of(productProductClassIdColumn, productProductIdColumn,
                 productBrandNameColumn, productProductNameColumn));
         databaseSchema.getOwnedElement().add(productTable);
 
-        Column productClassProductClassIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productClassProductClassIdColumn = RelationalFactory.eINSTANCE.createColumn();
         productClassProductClassIdColumn.setName("PRODUCT_CLASS_ID");
         productClassProductClassIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column productClassProductFamileColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column productClassProductFamileColumn = RelationalFactory.eINSTANCE.createColumn();
         productClassProductFamileColumn.setName("PRODUCT_FAMILE");
         productClassProductFamileColumn.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table productClassTable = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table productClassTable = RelationalFactory.eINSTANCE.createTable();
         productClassTable.setName("PRODUCT_CLASS");
         productClassTable.getFeature()
                 .addAll(List.of(productClassProductClassIdColumn, productClassProductFamileColumn));
         databaseSchema.getOwnedElement().add(productClassTable);
 
-        Column aggCSpecialSalesFact1997ProductIdColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column aggCSpecialSalesFact1997ProductIdColumn = RelationalFactory.eINSTANCE.createColumn();
         aggCSpecialSalesFact1997ProductIdColumn.setName("PRODUCT_ID");
         aggCSpecialSalesFact1997ProductIdColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column aggCSpecialSalesFact1997StoreCostSumColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column aggCSpecialSalesFact1997StoreCostSumColumn = RelationalFactory.eINSTANCE.createColumn();
         aggCSpecialSalesFact1997StoreCostSumColumn.setName("STORE_COST_SUM");
         aggCSpecialSalesFact1997StoreCostSumColumn.setType(SQLSimpleTypes.decimalType(18, 4));
 
-        Column aggCSpecialSalesFact1997FactCountColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column aggCSpecialSalesFact1997FactCountColumn = RelationalFactory.eINSTANCE.createColumn();
         aggCSpecialSalesFact1997FactCountColumn.setName("FACT_COUNT");
         aggCSpecialSalesFact1997FactCountColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
         //PRODUCT_ID,STORE_COST_SUM,FACT_COUNT
         //INTEGER,DECIMAL(10.4),INTEGER
 
-        Table aggCSpecialSalesFact1997Table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table aggCSpecialSalesFact1997Table = RelationalFactory.eINSTANCE.createTable();
         aggCSpecialSalesFact1997Table.setName("AGG_C_SPECIAL_SALES_FACT_1997");
         aggCSpecialSalesFact1997Table.getFeature().addAll(List.of(aggCSpecialSalesFact1997ProductIdColumn,
                 aggCSpecialSalesFact1997StoreCostSumColumn, aggCSpecialSalesFact1997FactCountColumn));
@@ -216,7 +217,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
         // an excluded table is still a table of the database: its columns are those of its CSV (a table without a column
         // cannot be created, "Table must have at least one column")
-        Table aggC14SalesFact1997Table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table aggC14SalesFact1997Table = RelationalFactory.eINSTANCE.createTable();
         aggC14SalesFact1997Table.setName("AGG_C_14_SALES_FACT_1997");
         aggC14SalesFact1997Table.getFeature().addAll(List.of(integerColumn("PRODUCT_ID"), decimalColumn("STORE_COST"),
                 integerColumn("FACT_COUNT")));
@@ -224,7 +225,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
 
         // an excluded table is still a table of the database: its columns are those of its CSV (a table without a column
         // cannot be created, "Table must have at least one column")
-        Table aggLc100SalesFact1997Table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table aggLc100SalesFact1997Table = RelationalFactory.eINSTANCE.createTable();
         aggLc100SalesFact1997Table.setName("AGG_LC_100_SALES_FACT_1997");
         aggLc100SalesFact1997Table.getFeature().addAll(List.of(integerColumn("PRODUCT_ID"), decimalColumn("STORE_COST"),
                 integerColumn("FACT_COUNT")));
@@ -342,14 +343,14 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     }
 
     private static Column integerColumn(String name) {
-        Column column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column column = RelationalFactory.eINSTANCE.createColumn();
         column.setName(name);
         column.setType(SQLSimpleTypes.Sql99.integerType());
         return column;
     }
 
     private static Column decimalColumn(String name) {
-        Column column = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column column = RelationalFactory.eINSTANCE.createColumn();
         column.setName(name);
         column.setType(SQLSimpleTypes.decimalType(18, 4));
         return column;

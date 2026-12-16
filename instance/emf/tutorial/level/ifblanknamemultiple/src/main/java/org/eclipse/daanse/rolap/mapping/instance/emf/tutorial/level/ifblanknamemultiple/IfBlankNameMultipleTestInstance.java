@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.level.ifblanknamemultiple;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -36,7 +37,7 @@ public class IfBlankNameMultipleTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("Level_1_Multiple", getClass().getResource("data/Level_1_Multiple.csv"));
             put("Level_2_Multiple", getClass().getResource("data/Level_2_Multiple.csv"));
             put("Level_3_Multiple", getClass().getResource("data/Level_3_Multiple.csv"));

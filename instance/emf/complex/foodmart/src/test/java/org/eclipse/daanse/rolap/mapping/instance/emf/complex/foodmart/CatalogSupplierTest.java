@@ -23,9 +23,10 @@ import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class CatalogSupplierTest {
-    private static final Logger LOGGER = org.slf4j.LoggerFactory.getLogger(CatalogSupplierTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(CatalogSupplierTest.class);
     @Test
     void test() {
 

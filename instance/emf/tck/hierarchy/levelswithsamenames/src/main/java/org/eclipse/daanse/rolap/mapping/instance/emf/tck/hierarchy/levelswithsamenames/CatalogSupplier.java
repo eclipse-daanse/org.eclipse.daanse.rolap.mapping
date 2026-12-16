@@ -18,10 +18,10 @@ import org.eclipse.daanse.rolap.mapping.model.provider.util.Naming;
 import java.util.List;
 
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
-import org.eclipse.daanse.rolap.mapping.instance.api.TutorialDescriptionSupplier;
 import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.rolap.mapping.model.catalog.CatalogFactory;
 import org.eclipse.daanse.rolap.mapping.model.database.source.SourceFactory;
@@ -43,6 +43,7 @@ import org.osgi.service.component.annotations.Component;
 
 import org.eclipse.daanse.rolap.mapping.model.provider.util.CwmHelper;
 import org.eclipse.daanse.cwm.model.cwm.foundation.businessinformation.util.Descriptions;
+
 @Component(service = { CatalogMappingSupplier.class })
 public class CatalogSupplier implements CatalogMappingSupplier {
 
@@ -72,46 +73,46 @@ public class CatalogSupplier implements CatalogMappingSupplier {
     """;
     @Override
     public Catalog get() {
-        databaseSchema = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createSchema();
+        databaseSchema = RelationalFactory.eINSTANCE.createSchema();
 
-        Column yearColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column yearColumn = RelationalFactory.eINSTANCE.createColumn();
         yearColumn.setName("YEAR");
         yearColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column idColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column idColumn = RelationalFactory.eINSTANCE.createColumn();
         idColumn.setName("ID");
         idColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column valueColumn = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column valueColumn = RelationalFactory.eINSTANCE.createColumn();
         valueColumn.setName("VALUE");
         valueColumn.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Table table = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table table = RelationalFactory.eINSTANCE.createTable();
         table.setName("Fact");
         table.getFeature().addAll(List.of(yearColumn, idColumn, valueColumn));
         databaseSchema.getOwnedElement().add(table);
 
-        Column idColumnTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column idColumnTown = RelationalFactory.eINSTANCE.createColumn();
         idColumnTown.setName("ID");
         idColumnTown.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column townIdColumnTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column townIdColumnTown = RelationalFactory.eINSTANCE.createColumn();
         townIdColumnTown.setName("TOWNID");
         townIdColumnTown.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column nameColumnTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column nameColumnTown = RelationalFactory.eINSTANCE.createColumn();
         nameColumnTown.setName("NAME");
         nameColumnTown.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Column objectIdColumnTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column objectIdColumnTown = RelationalFactory.eINSTANCE.createColumn();
         objectIdColumnTown.setName("OBJECTID");
         objectIdColumnTown.setType(SQLSimpleTypes.Sql99.integerType());
 
-        Column objectColumnTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createColumn();
+        Column objectColumnTown = RelationalFactory.eINSTANCE.createColumn();
         objectColumnTown.setName("OBJECT");
         objectColumnTown.setType(SQLSimpleTypes.Sql99.varcharType());
 
-        Table tableTown = org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory.eINSTANCE.createTable();
+        Table tableTown = RelationalFactory.eINSTANCE.createTable();
         tableTown.setName("Town");
         tableTown.getFeature().addAll(List.of(idColumnTown, townIdColumnTown, nameColumnTown, objectIdColumnTown, objectColumnTown));
         databaseSchema.getOwnedElement().add(tableTown);

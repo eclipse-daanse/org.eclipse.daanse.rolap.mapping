@@ -21,6 +21,7 @@ import java.util.List;
 
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Column;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalFactory;
+import org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Schema;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.Table;
 import org.eclipse.daanse.cwm.model.cwm.resource.relational.util.SQLSimpleTypes;
@@ -38,6 +39,7 @@ import org.eclipse.daanse.rolap.mapping.model.olap.dimension.DimensionFactory;
 import org.eclipse.daanse.rolap.mapping.model.olap.dimension.TimeDimension;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.impl.BasicEObjectImpl;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
@@ -174,7 +176,7 @@ class CatalogFingerprintTest {
     void unresolvedProxyVoidsTheIdentity() {
         Catalog catalog = buildCatalog("Umsatz");
         TimeDimension proxy = DimensionFactory.eINSTANCE.createTimeDimension();
-        ((org.eclipse.emf.ecore.impl.BasicEObjectImpl) proxy)
+        ((BasicEObjectImpl) proxy)
                 .eSetProxyURI(URI.createURI("missing.xmi#_timedimension_zeit"));
         catalog.getImportedElement().add(proxy);
 
@@ -186,7 +188,7 @@ class CatalogFingerprintTest {
         ResourceSet rs = new ResourceSetImpl();
         rs.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
         register(rs, RolapMappingPackage.eINSTANCE);
-        register(rs, org.eclipse.daanse.cwm.model.cwm.resource.relational.RelationalPackage.eINSTANCE);
+        register(rs, RelationalPackage.eINSTANCE);
         return rs;
     }
 

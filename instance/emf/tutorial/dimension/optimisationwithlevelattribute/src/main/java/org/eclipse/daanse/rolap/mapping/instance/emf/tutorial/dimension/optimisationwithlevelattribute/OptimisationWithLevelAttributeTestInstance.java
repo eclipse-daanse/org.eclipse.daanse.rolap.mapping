@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.dimension.optimisationwithlevelattribute;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -36,7 +37,7 @@ public class OptimisationWithLevelAttributeTestInstance implements CatalogTestIn
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("H1_L1", getClass().getResource("data/H1_L1.csv"));
             put("HX_L2", getClass().getResource("data/HX_L2.csv"));
             put("Fact", getClass().getResource("data/Fact.csv"));

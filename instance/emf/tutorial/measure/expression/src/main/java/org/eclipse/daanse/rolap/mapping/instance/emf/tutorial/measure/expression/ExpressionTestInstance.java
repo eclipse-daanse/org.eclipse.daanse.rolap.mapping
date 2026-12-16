@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.measure.expression;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -36,7 +37,7 @@ public class ExpressionTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("MEASURE_TABLE", getClass().getResource("data/MEASURE_TABLE.csv"));
             put("FACT", getClass().getResource("data/FACT.csv"));
         }};

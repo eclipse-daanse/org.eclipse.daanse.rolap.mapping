@@ -42,6 +42,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.osgi.framework.BundleContext;
 import org.osgi.test.common.annotation.InjectBundleContext;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import io.pebbletemplates.pebble.PebbleEngine;
 import io.pebbletemplates.pebble.loader.ClasspathLoader;
@@ -50,7 +51,7 @@ import io.pebbletemplates.pebble.template.PebbleTemplate;
 @RequireEMF
 public class GetDocumentationTest {
 
-    private static final Logger LOGGER = org.slf4j.LoggerFactory.getLogger(GetDocumentationTest.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GetDocumentationTest.class);
     private static String TEXT = """
             # 🧩 Introduction: Model Structure and Class Overview
 

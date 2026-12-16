@@ -10,6 +10,7 @@
 package org.eclipse.daanse.rolap.mapping.instance.emf.tutorial.writeback.decimalandcomment;
 
 import java.net.URL;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.eclipse.daanse.olap.check.runtime.api.OlapCheckSuiteSupplier;
@@ -37,7 +38,7 @@ public class DecimalAndCommentTestInstance implements CatalogTestInstance {
 
     @Override
     public Map<String, URL> csvResources() {
-        return new java.util.LinkedHashMap<String, URL>() {{
+        return new LinkedHashMap<>() {{
             put("PRODUCT", getClass().getResource("data/PRODUCT.csv"));
             put("FACT", getClass().getResource("data/FACT.csv"));
             put("FACTWB", getClass().getResource("data/FACTWB.csv"));

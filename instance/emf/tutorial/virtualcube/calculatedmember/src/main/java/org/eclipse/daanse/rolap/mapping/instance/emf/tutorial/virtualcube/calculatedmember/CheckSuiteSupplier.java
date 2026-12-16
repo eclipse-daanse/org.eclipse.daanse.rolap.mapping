@@ -16,7 +16,6 @@ import org.eclipse.daanse.olap.check.model.check.CatalogCheck;
 import org.eclipse.daanse.olap.check.model.check.CubeCheck;
 import org.eclipse.daanse.olap.check.model.check.DimensionCheck;
 import org.eclipse.daanse.olap.check.model.check.MeasureCheck;
-import org.eclipse.daanse.olap.check.model.check.MemberCheck;
 import org.eclipse.daanse.olap.check.model.check.OlapCheckFactory;
 import org.eclipse.daanse.olap.check.model.check.OlapCheckSuite;
 import org.eclipse.daanse.olap.check.model.check.OlapConnectionCheck;

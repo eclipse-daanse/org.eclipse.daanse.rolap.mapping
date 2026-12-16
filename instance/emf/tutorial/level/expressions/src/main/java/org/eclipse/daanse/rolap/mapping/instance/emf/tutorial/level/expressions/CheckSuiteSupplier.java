@@ -19,8 +19,6 @@ import org.eclipse.daanse.olap.check.model.check.DimensionCheck;
 import org.eclipse.daanse.olap.check.model.check.HierarchyAttribute;
 import org.eclipse.daanse.olap.check.model.check.HierarchyAttributeCheck;
 import org.eclipse.daanse.olap.check.model.check.HierarchyCheck;
-import org.eclipse.daanse.olap.check.model.check.LevelAttribute;
-import org.eclipse.daanse.olap.check.model.check.LevelAttributeCheck;
 import org.eclipse.daanse.olap.check.model.check.LevelCheck;
 import org.eclipse.daanse.olap.check.model.check.MeasureCheck;
 import org.eclipse.daanse.olap.check.model.check.OlapCheckFactory;
