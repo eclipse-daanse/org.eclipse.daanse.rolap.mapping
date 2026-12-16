@@ -902,12 +902,6 @@ public abstract class AbstractSchemaWalker {
         return false;
     }
 
-    private void checkKpiList(List<? extends Kpi> list, VirtualCube cube) {
-        if (list != null) {
-            list.forEach(k -> checkKpi(k, cube));
-        }
-    }
-
     private void checkRoleList(List<? extends AccessRole> list, Catalog schema) {
         if (list != null) {
             list.forEach(r -> checkRole(r, schema));

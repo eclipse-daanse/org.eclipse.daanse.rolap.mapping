@@ -114,7 +114,6 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     private static final String DEFAULT_YEAR_MEMBER = "[Year].[Year].[" + HIGHEST_YEAR + "]";
 
     private static final String CURRENCY_FORMAT = "#,##0 €";
-    private static final String PERCENT_FORMAT = "#,##0.00%";
 
     /**
      * MDX-standard "section" syntax: positive;negative. Negative values render with

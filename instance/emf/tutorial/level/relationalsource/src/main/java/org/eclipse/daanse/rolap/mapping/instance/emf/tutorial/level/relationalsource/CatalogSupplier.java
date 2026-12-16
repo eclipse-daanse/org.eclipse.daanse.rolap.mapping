@@ -62,7 +62,6 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     private StandardDimension dimension;
     private Schema databaseSchema;
     private Catalog catalog;
-    private Level roomLevel;
     private PhysicalCube cube;
     private Level levelRole;
     private SumMeasure measure;

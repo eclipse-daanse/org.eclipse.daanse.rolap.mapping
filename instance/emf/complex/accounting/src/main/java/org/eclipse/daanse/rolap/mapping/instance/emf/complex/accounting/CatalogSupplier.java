@@ -116,15 +116,6 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     private static final String DEFAULT_YEAR_MEMBER = "[Year].[Year].[" + HIGHEST_YEAR + "]";
 
     private static final String CURRENCY_FORMAT = "#,##0 €";
-    private static final String PERCENT_FORMAT = "#,##0.00%";
-
-    /**
-     * MDX-standard "section" syntax: positive;negative. Negative values render with
-     * the literal `[Red]` token, which daanse and most other engines map to red
-     * foreground.
-     */
-    private static final String VARIANCE_FORMAT = "#,##0 €;[Red]-#,##0 €";
-    private static final String VARIANCE_PCT_FORMAT = "#,##0.00%;[Red]-#,##0.00%";
 
     private Catalog catalog;
     private Schema databaseSchema;
