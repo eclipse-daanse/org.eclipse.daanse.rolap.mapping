@@ -69,9 +69,6 @@
 	net.bytebuddy.byte-buddy;version='[1.17.5,1.17.6)',\
 	org.apache.felix.configadmin;version='[1.9.26,1.9.27)',\
 	org.apache.felix.scr;version='[2.2.10,2.2.11)',\
-	org.eclipse.emf.common;version='[2.44.0,2.44.1)';startlevel=1,\
-	org.eclipse.emf.ecore;version='[2.41.0,2.41.1)';startlevel=1,\
-	org.eclipse.emf.ecore.xmi;version='[2.39.0,2.39.1)';startlevel=1,\
 	org.opentest4j;version='[1.3.0,1.3.1)',\
 	org.osgi.service.component;version='[1.5.1,1.5.2)',\
 	org.osgi.test.common;version='[1.3.0,1.3.1)',\
@@ -90,4 +87,6 @@
 	org.eclipse.daanse.cwm.model.cwm.objectmodel.core;version='[0.0.1,0.0.2)',\
 	org.eclipse.daanse.cwm.model.cwm.objectmodel.instance;version='[0.0.1,0.0.2)',\
 	org.eclipse.daanse.cwm.model.cwm.resource.relational;version='[0.0.1,0.0.2)',\
-	org.osgi.service.cm;version='[1.6.1,1.6.2)'
+	org.eclipse.emf.common;version='[2.46.0,2.46.1)';startlevel=1,\
+	org.eclipse.emf.ecore;version='[2.43.0,2.43.1)';startlevel=1,\
+	org.eclipse.emf.ecore.xmi;version='[2.41.0,2.41.1)';startlevel=1

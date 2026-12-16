@@ -32,6 +32,10 @@
     <revision>0.0.1-SNAPSHOT</revision>
     <scm.repo.detail>org.eclipse.daanse.rolap.mapping</scm.repo.detail>
     <slf4j.version>2.0.9</slf4j.version>
+    <!-- the EMF the CWM models are built with: their bundles import it from these versions on -->
+    <emf.common.version>2.46.0</emf.common.version>
+    <emf.ecore.version>2.43.0</emf.ecore.version>
+    <emf.xmi.version>2.41.0</emf.xmi.version>
   </properties>
 
   <repositories>
