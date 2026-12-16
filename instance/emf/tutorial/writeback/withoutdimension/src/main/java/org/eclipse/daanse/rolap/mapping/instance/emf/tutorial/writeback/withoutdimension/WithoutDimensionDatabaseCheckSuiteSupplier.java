@@ -13,9 +13,7 @@ import java.util.List;
 
 import org.eclipse.daanse.cwm.testkit.api.DatabaseCheckSuiteSupplier;
 import org.eclipse.daanse.cwm.testkit.api.dbcheck.DatabaseCheckSuite;
-import org.eclipse.daanse.cwm.testkit.api.dbcheck.DatabaseColumnCheck;
 import org.eclipse.daanse.cwm.testkit.api.dbcheck.DatabaseSchemaCheck;
-import org.eclipse.daanse.cwm.testkit.api.dbcheck.DatabaseTableCheck;
 
 public class WithoutDimensionDatabaseCheckSuiteSupplier implements DatabaseCheckSuiteSupplier {
 
@@ -26,13 +24,5 @@ public class WithoutDimensionDatabaseCheckSuiteSupplier implements DatabaseCheck
                 List.of(new DatabaseSchemaCheck("", List.of(
                         ))),
                 List.of());
-    }
-
-    private static DatabaseTableCheck table(String name, DatabaseColumnCheck... cols) {
-        return new DatabaseTableCheck(name, List.of(cols));
-    }
-
-    private static DatabaseColumnCheck col(String name, String type) {
-        return new DatabaseColumnCheck(name, type);
     }
 }
