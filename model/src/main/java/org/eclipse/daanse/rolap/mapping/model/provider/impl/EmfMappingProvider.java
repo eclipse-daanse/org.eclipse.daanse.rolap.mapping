@@ -33,9 +33,7 @@ import org.eclipse.daanse.rolap.mapping.model.catalog.Catalog;
 import org.eclipse.daanse.rolap.mapping.model.RolapMappingPackage;
 import org.eclipse.daanse.rolap.mapping.model.provider.Constants;
 import org.eclipse.daanse.rolap.mapping.model.provider.EmfMappingProviderConfig;
-import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
-import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
@@ -84,15 +82,36 @@ public class EmfMappingProvider implements CatalogMappingSupplier {
         catalogMapping = servedCatalog(resource);
     }
 
+    /**
+     * The catalog a file stands for: of the catalogs at its roots, the one no other of them imports from. The file of a
+     * shared catalog holds the catalog that imports and, beside it, the catalog it imports from, which is there only to
+     * be referenced.
+     */
     static Catalog servedCatalog(Resource resource) {
-        Catalog served = null;
-        EList<EObject> contents = resource.getContents();
-        for (EObject eObject : contents) {
-            if (eObject instanceof Catalog rcm) {
-                served = rcm;
-            }
+        List<Catalog> catalogs = resource.getContents().stream().filter(Catalog.class::isInstance)
+                .map(Catalog.class::cast).toList();
+        if (catalogs.isEmpty()) {
+            throw new IllegalStateException(resource.getURI() + " holds no catalog at its roots");
         }
-        return served;
+        List<Catalog> served = catalogs.stream()
+                .filter(catalog -> catalogs.stream().noneMatch(other -> other != catalog && importsFrom(other, catalog)))
+                .toList();
+        if (served.size() != 1) {
+            throw new IllegalStateException(resource.getURI() + " names no catalog to serve: of its catalogs "
+                    + names(catalogs) + (served.isEmpty() ? " each is imported from by another"
+                            : " " + names(served) + " are imported from by none of the others"));
+        }
+        return served.get(0);
+    }
+
+    /** Whether {@code importer} imports {@code catalog} itself or an element {@code catalog} contains. */
+    private static boolean importsFrom(Catalog importer, Catalog catalog) {
+        return importer.getImportedElement().stream()
+                .anyMatch(element -> element == catalog || EcoreUtil.isAncestor(catalog, element));
+    }
+
+    private static String names(List<Catalog> catalogs) {
+        return catalogs.stream().map(Catalog::getName).toList().toString();
     }
 
     private void loadResourcesByGlob(String glob) throws IOException {
