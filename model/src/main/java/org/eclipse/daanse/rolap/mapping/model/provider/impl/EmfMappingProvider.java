@@ -44,6 +44,7 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
+import org.osgi.service.component.annotations.ReferenceScope;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
 
@@ -54,7 +55,9 @@ public class EmfMappingProvider implements CatalogMappingSupplier {
     // identity space of the file-based hash; distinct from the canonical-XMI salt
     private static final byte[] SALT = "daanse-fp-files-v1\0".getBytes(StandardCharsets.UTF_8);
 
-    @Reference(target = "(" + EMFNamespaces.EMF_MODEL_NSURI + "=" + RolapMappingPackage.eNS_URI+ ")")
+    // a resource set of its own: a lookup over one catalog sweeps only that catalog, and removing it unloads only it
+    @Reference(target = "(" + EMFNamespaces.EMF_MODEL_NSURI + "=" + RolapMappingPackage.eNS_URI
+            + ")", scope = ReferenceScope.PROTOTYPE_REQUIRED)
     private ResourceSet resourceSet;
 
     private Catalog catalogMapping;
@@ -78,14 +81,18 @@ public class EmfMappingProvider implements CatalogMappingSupplier {
         Resource resource = resourceSet.getResource(uri, true);
         resource.load(Map.of());
         EcoreUtil.resolveAll(resource);
-        EList<EObject> contents = resource.getContents();
+        catalogMapping = servedCatalog(resource);
+    }
 
+    static Catalog servedCatalog(Resource resource) {
+        Catalog served = null;
+        EList<EObject> contents = resource.getContents();
         for (EObject eObject : contents) {
             if (eObject instanceof Catalog rcm) {
-                catalogMapping = rcm;
+                served = rcm;
             }
         }
-
+        return served;
     }
 
     private void loadResourcesByGlob(String glob) throws IOException {
