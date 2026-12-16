@@ -82,13 +82,13 @@ class CatalogSupplierTest {
 
             if (ref.isMany()) {
                 for (Object o : (List<?>) val) {
-                    if (o instanceof EObject) {
-                        dfs((EObject) o, visited);
+                    if (o instanceof EObject object) {
+                        dfs(object, visited);
 
                     }
                 }
-            } else if (val instanceof EObject) {
-                dfs((EObject) val, visited);
+            } else if (val instanceof EObject object1) {
+                dfs(object1, visited);
             }
         }
 

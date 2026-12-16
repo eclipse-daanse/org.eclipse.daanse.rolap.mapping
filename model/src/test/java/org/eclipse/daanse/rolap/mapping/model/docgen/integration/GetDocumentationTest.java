@@ -140,8 +140,7 @@ public class GetDocumentationTest {
 
         List<EPackage> packages = new ArrayList<>();
         for (Object obj : resource.getContents()) {
-            if (obj instanceof EPackage) {
-                EPackage ePackage = (EPackage) obj;
+            if (obj instanceof EPackage ePackage) {
                 packages.add(ePackage);
             }
         }
