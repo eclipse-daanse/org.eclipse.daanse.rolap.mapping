@@ -30,7 +30,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
 
     private static final OlapCheckFactory factory = OlapCheckFactory.eINSTANCE;
 
-    private static final String CATALOG_NAME = "Daanse Tutorial - Writeback Decimal + Comment";
+    private static final String CATALOG_NAME = "Daanse Tutorial - Writeback Decimal and Comment";
     private static final String CUBE_NAME = "C";
 
     @Override
