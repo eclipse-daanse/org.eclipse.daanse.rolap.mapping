@@ -261,7 +261,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         cube.setWritebackTable(writebackTable);
 
         catalog = CatalogFactory.eINSTANCE.createCatalog();
-        catalog.setName("Daanse Tutorial - Writeback Decimal + Comment");
+        catalog.setName("Daanse Tutorial - Writeback Decimal and Comment");
         catalog.getImportedElement().add(databaseSchema);
 
         catalog.getOwnedElement().addAll(List.of(factSource, productSource, level, hierarchy, dimension, cube));
@@ -278,7 +278,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
         Catalog c = get();
         return new TutorialDescription(
                 List.of(
-                        new DocSection("Daanse Tutorial - Writeback Decimal + Comment",
+                        new DocSection("Daanse Tutorial - Writeback Decimal and Comment",
                                 catalogBody, 1, 0, 0, null, 0),
                         new DocSection("Database Schema", databaseSchemaBody, 1, 1, 0, databaseSchema, 3),
                         new DocSection("Fact Query", "Plain TableSource over FACT.",

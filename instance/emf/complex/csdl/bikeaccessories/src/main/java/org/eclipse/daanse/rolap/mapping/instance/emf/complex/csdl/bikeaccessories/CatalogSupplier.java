@@ -62,7 +62,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     public static final TableSource TABLESOURCE_FACT;
 
 
-    public static final String CATALOG_NAME = "CSDLBI 1.0";
+    public static final String CATALOG_NAME = "CSDLBI 1_0";
     public static final String CATALOG_DESCRIPTION = "DescriptionRolePlayingDimensionsDB";
     public static final String CUBE_NAME = "DescriptionRolePlayingDimensionsDB";
     public static final String MEASURE_NAME = "FactInternetSales";

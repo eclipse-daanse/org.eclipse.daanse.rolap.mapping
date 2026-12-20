@@ -39,7 +39,7 @@ public class CheckSuiteSupplier implements OlapCheckSuiteSupplier {
 
     private static final OlapCheckFactory factory = OlapCheckFactory.eINSTANCE;
 
-    private static final String CATALOG_NAME = "CSDLBI 1.1";
+    private static final String CATALOG_NAME = "CSDLBI 1_1";
 
     // Cube name
     private static final String CUBE_NAME = "SalesChannel";

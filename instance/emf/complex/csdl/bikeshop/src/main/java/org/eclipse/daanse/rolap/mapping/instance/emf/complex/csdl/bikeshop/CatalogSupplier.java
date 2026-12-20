@@ -63,7 +63,7 @@ public class CatalogSupplier implements CatalogMappingSupplier, TutorialDescript
     public static final TableSource TABLESOURCE_BIKE;
 
 
-    public static final String CATALOG_NAME = "CSDLBI 1.1";
+    public static final String CATALOG_NAME = "CSDLBI 1_1";
     public static final String CATALOG_DESCRIPTION = "SalesChannel";
     public static final String CUBE_NAME = "SalesChannel";
     public static final String MEASURE_NAME1 = "Sum of TotalProductCost";
